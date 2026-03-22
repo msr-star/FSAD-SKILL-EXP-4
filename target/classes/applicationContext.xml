@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- ══ Constructor Injection ══════════════════════════════ -->
+    <bean id="studentConstructor" class="com.demo.Student">
+        <constructor-arg value="101" type="int"/>
+        <constructor-arg value="Anjali Singh"/>
+        <constructor-arg value="Full Stack Development"/>
+        <constructor-arg value="2" type="int"/>
+    </bean>
+
+    <!-- ══ Setter Injection ═══════════════════════════════════ -->
+    <!-- Constructor supplies studentId & name (required fields) -->
+    <!-- Setters override course & year                         -->
+    <bean id="studentSetter" class="com.demo.Student">
+        <constructor-arg value="102" type="int"/>
+        <constructor-arg value="Rahul Verma"/>
+        <constructor-arg value="Default Course"/>
+        <constructor-arg value="1" type="int"/>
+        <!-- Setter injection overrides course and year -->
+        <property name="course" value="Data Science"/>
+        <property name="year"   value="3"/>
+    </bean>
+
+</beans>
